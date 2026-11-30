@@ -1,7 +1,7 @@
 /**
  * Префикс пути сайта (Next.js basePath).
- *  • GitHub Pages: "/ng-center-kindergarten" (задаётся в next.config.ts при GITHUB_PAGES=true);
- *  • Vercel / локально: "" (сайт в корне домена).
+ *  • Собственный домен ngsenter.edu.kz, Vercel, локально: "" (сайт в корне домена);
+ *  • *.github.io без своего домена: задаётся явно через NEXT_PUBLIC_BASE_PATH (next.config.ts).
  */
 export const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "")
   .trim()

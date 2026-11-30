@@ -1,14 +1,16 @@
+/** Основной (канонический) адрес сайта. */
+export const PRIMARY_SITE_URL = "https://ngsenter.edu.kz";
+
 /**
- * Адрес сайта для метаданных, sitemap и Open Graph.
- * Укажите домен в переменной окружения NEXT_PUBLIC_SITE_URL (например, https://ng-center.kz).
- * На Vercel без этой переменной используется адрес проекта, выданный Vercel.
+ * Адрес сайта для метаданных, sitemap и Open Graph (без завершающего слеша).
+ * Порядок: переменная NEXT_PUBLIC_SITE_URL → в production основной домен ngsenter.edu.kz
+ * (в том числе на Vercel, чтобы canonical всегда указывал на основной домен) →
+ * http://localhost:3000 только при локальной разработке.
  */
 export function getSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicit) return explicit.replace(/\/$/, "");
-  const vercel =
-    process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
-  if (vercel) return `https://${vercel}`;
+  if (explicit) return explicit.replace(/\/+$/, "");
+  if (process.env.NODE_ENV === "production") return PRIMARY_SITE_URL;
   return "http://localhost:3000";
 }
 

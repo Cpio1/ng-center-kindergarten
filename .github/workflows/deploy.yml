@@ -20,8 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_PAGES: "true"
-      NEXT_PUBLIC_BASE_PATH: /ng-center-kindergarten
-      NEXT_PUBLIC_SITE_URL: https://cpio1.github.io/ng-center-kindergarten
+      # Собственный домен: сайт в корне "/", без префикса пути.
+      NEXT_PUBLIC_BASE_PATH: ""
+      NEXT_PUBLIC_SITE_URL: https://ngsenter.edu.kz
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - name: Checkout
@@ -44,6 +45,15 @@ jobs:
 
       - name: Disable Jekyll
         run: touch out/.nojekyll
+
+      - name: Verify export for custom domain
+        run: |
+          test -f out/index.html
+          test "$(tr -d '[:space:]' < out/CNAME)" = "ngsenter.edu.kz"
+          if grep -rl "/ng-center-kindergarten" out --include='*.html' --include='*.css' --include='*.js' --include='*.txt' --include='*.xml'; then
+            echo "::error::Found old /ng-center-kindergarten prefix in build output"
+            exit 1
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
