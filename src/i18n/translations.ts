@@ -109,6 +109,10 @@ const kk = {
     open: "Ашу",
     pdf: "PDF",
     link: "Сілтеме",
+    folderTitle: "NG-CENTER құжаттары",
+    folderText:
+      "Орталықтың ресми құжаттары бұлттық қоймадағы ортақ қалтада жарияланады.",
+    folderOpen: "Құжаттарды қарау",
   },
   contacts: {
     eyebrow: "Байланыс",
@@ -240,6 +244,10 @@ const ru: Dictionary = {
     open: "Открыть",
     pdf: "PDF",
     link: "Ссылка",
+    folderTitle: "Документы NG-CENTER",
+    folderText:
+      "Официальные документы мини-центра публикуются в общей папке в облачном хранилище.",
+    folderOpen: "Посмотреть документы",
   },
   contacts: {
     eyebrow: "Контакты",
