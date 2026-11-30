@@ -60,28 +60,29 @@ export function Hero({ photo }: { photo: Photo | null }) {
           color="#a7dfc2"
           className="absolute right-[-7rem] bottom-10 hidden w-80 opacity-35 lg:block"
         />
-        <Cloud className="animate-drift absolute top-[calc(var(--header-h)+0.75rem)] left-[-1.5rem] w-20 sm:left-[4%] sm:w-28" />
+        <Cloud className="animate-drift absolute top-[calc(var(--header-h)+0.5rem)] left-[0.5%] hidden w-24 min-[1400px]:block" />
+        <Sun className="absolute top-[calc(var(--header-h)+0.5rem)] right-2 w-12 sm:right-6 sm:w-16 lg:hidden" />
         <Cloud className="animate-drift absolute top-[calc(var(--header-h)+3.5rem)] left-[42%] hidden w-24 opacity-90 [animation-delay:-9s] lg:block" />
         <Star
-          className="animate-twinkle absolute top-[38%] left-[3%] hidden size-4 lg:block"
+          className="animate-twinkle absolute top-[38%] left-[1%] hidden size-4 min-[1400px]:block"
           color="#ff8b78"
         />
         <Sparkle className="animate-twinkle absolute top-[22%] left-[47%] hidden size-4 [animation-delay:-1.2s] lg:block" />
         <Balloon
-          className="animate-float absolute bottom-24 left-[1.5%] hidden w-7 xl:block"
+          className="animate-float absolute bottom-24 left-[0.6%] hidden w-7 min-[1400px]:block"
           color="#ff8b78"
         />
         <Balloon
-          className="animate-float absolute bottom-36 left-[4%] hidden w-6 [animation-delay:-2.5s] xl:block"
+          className="animate-float absolute bottom-36 left-[2.4%] hidden w-6 [animation-delay:-2.5s] min-[1400px]:block"
           color="#c8b6f4"
         />
         <Confetti className="absolute right-[3%] bottom-20 hidden w-16 opacity-80 lg:block" />
       </div>
 
-      <div className="container-site relative grid items-center gap-x-10 gap-y-6 pt-6 pb-14 [grid-template-areas:'text'_'photo'_'facts'] sm:pt-8 sm:pb-20 lg:min-h-[min(calc(100svh-var(--header-h)),860px)] lg:grid-cols-[1.04fr_0.96fr] lg:gap-y-8 lg:py-10 lg:[grid-template-areas:'text_photo'_'facts_photo'] xl:gap-x-14">
+      <div className="container-site relative grid items-center gap-x-10 gap-y-5 pt-5 pb-10 [grid-template-areas:'text'_'photo'_'facts'] sm:pt-8 sm:pb-20 lg:min-h-[min(calc(100svh-var(--header-h)),860px)] lg:grid-cols-[1.04fr_0.96fr] lg:gap-y-8 lg:py-10 lg:[grid-template-areas:'text_photo'_'facts_photo'] xl:gap-x-14">
         {/* ---------- Текст ---------- */}
         <div className="reveal max-w-[40rem] [grid-area:text] lg:self-end">
-          <p className="eyebrow !bg-white/85">
+          <p className="eyebrow max-w-[calc(100%-3.75rem)] !bg-white/85 sm:max-w-none">
             <Sparkles className="size-4 text-sun-deep" aria-hidden />
             {t.hero.kicker}
           </p>
@@ -94,22 +95,24 @@ export function Hero({ photo }: { photo: Photo | null }) {
           <p className="lead mt-4 max-w-[34rem] text-pretty !text-[#3c4d62]">
             {t.hero.subtitle}
           </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-5 flex gap-3 sm:mt-6 sm:flex-wrap sm:items-center">
             <a
               href={whatsappUrl(lang)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-whatsapp w-full sm:w-auto"
+              className="btn btn-whatsapp min-w-0 flex-1 sm:flex-none"
             >
               <WhatsAppIcon className="size-5.5" />
               {t.hero.cta}
             </a>
             <a
               href={kindergarten.phoneHref}
-              className="btn btn-light w-full sm:w-auto"
+              aria-label={t.hero.call}
+              className="btn btn-light w-12 shrink-0 !px-0 sm:w-auto sm:!px-[1.4rem]"
             >
               <Phone className="size-4.5" aria-hidden />
-              {t.hero.call}
+              {/* На телефоне — кнопка-иконка в одном ряду с WhatsApp */}
+              <span className="hidden sm:inline">{t.hero.call}</span>
             </a>
           </div>
         </div>
@@ -159,7 +162,7 @@ export function Hero({ photo }: { photo: Photo | null }) {
             className="relative mx-auto w-[min(100%,var(--w-m))] lg:w-[min(100%,var(--w-d))]"
             style={
               {
-                "--w-m": `min(26rem, calc(44svh * ${ratio}))`,
+                "--w-m": `min(26rem, calc(31svh * ${ratio}))`,
                 "--w-d": `min(34rem, calc((100svh - var(--header-h) - 7rem) * ${ratio}))`,
               } as CSSProperties
             }
@@ -203,16 +206,16 @@ export function Hero({ photo }: { photo: Photo | null }) {
 
             {/* Декор вокруг фото (только на широких экранах — на телефоне не мешает) */}
             <div aria-hidden className="pointer-events-none">
-              <Sun className="absolute -top-7 -right-3 w-14 sm:-top-10 sm:-right-8 sm:w-20 lg:-top-12 lg:-right-10 lg:w-28 xl:-right-14 xl:w-32" />
-              <Cloud className="animate-drift absolute top-[42%] -right-12 hidden w-24 [animation-delay:-4s] lg:block" />
-              <Rainbow className="absolute -bottom-8 -left-10 hidden w-28 lg:block xl:-left-14 xl:w-32" />
-              <Cloud className="absolute -bottom-6 -left-3 hidden w-20 lg:block xl:-left-6" />
+              <Sun className="absolute -top-24 right-0 hidden w-24 lg:block xl:-top-28 xl:w-28" />
+              <Cloud className="animate-drift absolute top-[40%] -right-28 hidden w-20 [animation-delay:-4s] 2xl:block" />
+              <Rainbow className="absolute -bottom-20 left-2 hidden w-24 lg:block" />
+              <Cloud className="absolute -bottom-[5.5rem] left-16 hidden w-16 lg:block" />
               <Star
                 className="animate-twinkle absolute -top-3 left-[18%] size-4 sm:size-5"
                 color="#ff8b78"
               />
               <Star
-                className="animate-twinkle absolute -right-2 bottom-[18%] size-3.5 [animation-delay:-1.5s] sm:-right-4 sm:size-4"
+                className="animate-twinkle absolute top-[34%] -right-2 size-3.5 [animation-delay:-1.5s] sm:-right-5 sm:size-4"
                 color="#6c4fc9"
               />
             </div>

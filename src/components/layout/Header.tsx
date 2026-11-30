@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
-import { sections, whatsappUrl, type SectionId } from "@/data/kindergarten";
+import {
+  navSections,
+  sections,
+  whatsappUrl,
+  type SectionId,
+} from "@/data/kindergarten";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { scrollToSection } from "@/lib/site";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
@@ -86,7 +91,7 @@ export function Header() {
 
         <nav aria-label={t.a11y.mainNav} className="hidden lg:block">
           <ul className="flex items-center gap-0.5 xl:gap-1">
-            {sections.map((id) => (
+            {navSections.map((id) => (
               <li key={id}>
                 <a
                   href={`#${id}`}

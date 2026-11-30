@@ -2,7 +2,7 @@
 
 import type { MouseEvent } from "react";
 import { Clock, MapPin, Phone } from "lucide-react";
-import { kindergarten, sections, type SectionId } from "@/data/kindergarten";
+import { kindergarten, navSections, type SectionId } from "@/data/kindergarten";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { scrollToSection } from "@/lib/site";
 import { Wordmark } from "@/components/ui/Logo";
@@ -44,7 +44,7 @@ export function Footer() {
             {t.footer.sections}
           </h2>
           <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1">
-            {sections.map((id) => (
+            {navSections.map((id) => (
               <li key={id}>
                 <a
                   href={`#${id}`}

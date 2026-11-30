@@ -1,7 +1,8 @@
 "use client";
 
 import { Baby, Clock, Heart, Languages, Smile, UsersRound } from "lucide-react";
-import type { Video } from "@/data/media";
+import Image from "next/image";
+import { aboutObjectPosition, type Photo, type Video } from "@/data/media";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
@@ -10,14 +11,25 @@ import {
   Cloud,
   Flower,
   Leaf,
-  Sparkle,
   Star,
   Wave,
 } from "@/components/decor/Decor";
 import { ChickArt, SunArt } from "./GroupArt";
 
-export function AboutAndGroups({ video }: { video: Video | null }) {
+export function AboutAndGroups({
+  video,
+  photo,
+}: {
+  video: Video | null;
+  photo: Photo | null;
+}) {
   const { t } = useLanguage();
+  // Видео main-page2 важнее фото main-page2; если нет ни того, ни другого — справа факты.
+  const media = video ? (
+    <VideoPlayer video={video} />
+  ) : photo ? (
+    <AboutPhoto photo={photo} alt={t.about.photoAlt} />
+  ) : null;
   const f = t.about.facts;
   const facts = [
     { ...f.age, icon: Baby, bg: "#fff1c9", dot: "#ffc94a" },
@@ -71,8 +83,8 @@ export function AboutAndGroups({ video }: { video: Video | null }) {
           color="#ffc94a"
           className="absolute bottom-24 -left-36 hidden w-80 opacity-20 md:block"
         />
-        <Flower className="animate-sway absolute top-12 right-[6%] hidden w-7 md:block" />
-        <Leaf className="absolute top-[46%] left-[2%] hidden w-7 rotate-12 lg:block" />
+        <Flower className="animate-sway absolute top-12 right-[1%] hidden w-7 min-[1400px]:block" />
+        <Leaf className="absolute top-[46%] left-[1%] hidden w-7 rotate-12 min-[1400px]:block" />
         <Star
           className="animate-twinkle absolute top-8 left-[46%] size-4"
           color="#c8b6f4"
@@ -82,7 +94,7 @@ export function AboutAndGroups({ video }: { video: Video | null }) {
       <div className="container-site relative">
         {/* ---------- О центре ---------- */}
         <div
-          className={`grid items-center gap-7 lg:gap-12 ${video ? "lg:grid-cols-[1fr_1fr]" : "lg:grid-cols-[1.05fr_0.95fr]"}`}
+          className={`grid items-center gap-7 lg:gap-12 ${media ? "lg:grid-cols-[1fr_1fr]" : "lg:grid-cols-[1.05fr_0.95fr]"}`}
         >
           <div>
             <SectionHeading
@@ -92,19 +104,13 @@ export function AboutAndGroups({ video }: { video: Video | null }) {
               title={t.about.title}
               lead={t.about.lead}
             />
-            {video ? <div className="mt-6">{factGrid}</div> : null}
+            {media ? <div className="mt-6">{factGrid}</div> : null}
           </div>
-          {video ? (
-            <div className="reveal">
-              <VideoPlayer video={video} />
-            </div>
-          ) : (
-            factGrid
-          )}
+          {media ? <div className="reveal">{media}</div> : factGrid}
         </div>
 
         {/* ---------- Группы ---------- */}
-        <h3 className="h3 reveal mt-12 flex items-center gap-2.5 text-ink sm:mt-16">
+        <h3 className="h3 reveal mt-10 flex items-center gap-2.5 text-ink sm:mt-12">
           <span aria-hidden className="h-1.5 w-8 rounded-full bg-[#ff8b78]" />
           {t.about.groupsTitle}
         </h3>
@@ -123,10 +129,9 @@ export function AboutAndGroups({ video }: { video: Video | null }) {
             >
               <Cloud className="absolute top-4 right-[34%] w-14 opacity-90" />
               <Cloud className="absolute right-3 bottom-3 hidden w-16 opacity-80 sm:block" />
-              <Sparkle className="animate-twinkle absolute top-[45%] left-[48%] size-3.5" />
             </div>
             <div className="flex items-start gap-4 sm:gap-5">
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 max-sm:pr-20">
                 <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-[0.82rem] font-extrabold text-[#a5620a]">
                   {t.about.groupNumber(1)}
                 </p>
@@ -158,17 +163,16 @@ export function AboutAndGroups({ video }: { video: Video | null }) {
               className="pointer-events-none absolute inset-0 -z-10"
             >
               <Star
-                className="animate-twinkle absolute top-5 right-[36%] size-3.5"
+                className="animate-twinkle absolute top-3 right-4 size-3.5"
                 color="#ffc94a"
               />
               <Star
-                className="animate-twinkle absolute bottom-6 left-[46%] size-3 [animation-delay:-1.4s]"
+                className="animate-twinkle absolute right-[28%] bottom-3 size-3 [animation-delay:-1.4s]"
                 color="#6c4fc9"
               />
-              <Sparkle className="animate-twinkle absolute top-[55%] right-[32%] size-3 [animation-delay:-2s]" />
             </div>
             <div className="flex items-start gap-4 sm:gap-5">
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 max-sm:pr-20">
                 <p className="inline-flex rounded-full bg-white/80 px-3 py-1 text-[0.82rem] font-extrabold text-[#1b7fae]">
                   {t.about.groupNumber(2)}
                 </p>
@@ -191,5 +195,31 @@ export function AboutAndGroups({ video }: { video: Video | null }) {
 
       <Wave color="#fff1e4" />
     </section>
+  );
+}
+
+/** Фото main-page2: естественные пропорции, без растяжения; высота ограничена экраном. */
+function AboutPhoto({ photo, alt }: { photo: Photo; alt: string }) {
+  const ratio = photo.width / photo.height;
+  return (
+    <div
+      className="relative mx-auto w-full"
+      style={{ maxWidth: `min(100%, calc(62svh * ${ratio}))` }}
+    >
+      <div
+        className="relative overflow-hidden rounded-[2rem] border-[6px] border-white bg-[#e5f6ed] shadow-[12px_12px_0_0_#a7dfc2,0_30px_60px_-30px_rgb(37_54_74/0.6)]"
+        style={{ aspectRatio: String(ratio) }}
+      >
+        <Image
+          src={photo.src}
+          alt={alt}
+          fill
+          quality={75}
+          sizes="(min-width: 1024px) 560px, 92vw"
+          className="object-cover"
+          style={{ objectPosition: aboutObjectPosition }}
+        />
+      </div>
+    </div>
   );
 }

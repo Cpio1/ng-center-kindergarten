@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Camera, ChevronDown, ChevronUp, Expand, Images } from "lucide-react";
+import {
+  Camera,
+  ChevronDown,
+  ChevronUp,
+  Expand,
+  Hand,
+  Images,
+} from "lucide-react";
 import type { Photo } from "@/data/media";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -65,10 +72,10 @@ export function Gallery({ photos }: { photos: Photo[] }) {
           color="#ffc94a"
         />
         <Star
-          className="animate-twinkle absolute bottom-24 left-[6%] hidden size-3.5 [animation-delay:-1.8s] sm:block"
+          className="animate-twinkle absolute bottom-24 left-[1%] hidden size-3.5 [animation-delay:-1.8s] min-[1400px]:block"
           color="#ff8b78"
         />
-        <Sparkle className="animate-twinkle absolute top-[40%] right-[3%] hidden size-4 [animation-delay:-0.8s] md:block" />
+        <Sparkle className="animate-twinkle absolute top-[40%] right-[1%] hidden size-4 [animation-delay:-0.8s] min-[1400px]:block" />
       </div>
 
       <div className="container-site relative">
@@ -99,9 +106,58 @@ export function Gallery({ photos }: { photos: Photo[] }) {
           </div>
         ) : (
           <>
-            <ul className="mt-7 columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
+            {/* Телефон: лента с прокруткой пальцем, фото в естественных пропорциях */}
+            <div className="mt-6 sm:hidden">
+              <p className="mb-3 flex items-center gap-2 text-sm font-bold text-ink-soft">
+                <Hand className="size-4 text-lavender-deep" aria-hidden />
+                {t.gallery.swipe}
+                <span className="ml-auto shrink-0 rounded-full bg-white px-2.5 py-0.5 font-display font-black whitespace-nowrap text-ink">
+                  {t.gallery.count(photos.length)}
+                </span>
+              </p>
+              <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-3 [scrollbar-width:thin]">
+                {photos.map((p, i) => (
+                  <li key={p.src} className="shrink-0 snap-start">
+                    <button
+                      type="button"
+                      onClick={() => setOpenIndex(i)}
+                      aria-label={t.gallery.open(i + 1)}
+                      className="block rounded-[1.25rem] !bg-white p-1 shadow-[0_14px_30px_-20px_rgb(37_54_74/0.6)]"
+                      style={{
+                        boxShadow: `inset 0 0 0 2px ${frames[i % frames.length]}66, 0 14px 30px -20px rgb(37 54 74 / 0.6)`,
+                      }}
+                    >
+                      <Image
+                        src={p.src}
+                        alt={t.gallery.alt(i + 1)}
+                        width={p.width}
+                        height={p.height}
+                        loading="lazy"
+                        quality={70}
+                        sizes="80vw"
+                        className="block w-auto rounded-[1rem] bg-[#f1ecfd]"
+                        // Высота по пропорциям фото: не выше 17rem и не шире 80% экрана — без полей и обрезки.
+                        style={{
+                          height: `min(17rem, 46svh, calc(80vw * ${p.height / p.width}))`,
+                        }}
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Планшет и компьютер: колонки с кнопкой «Показать ещё» */}
+            <ul className="mt-7 hidden flex-wrap gap-3 [--row-h:10rem] after:grow-[999999] after:content-[''] sm:flex lg:gap-4 lg:[--row-h:clamp(9rem,calc((100svh-26rem)/2),11.5rem)]">
               {shown.map((p, i) => (
-                <li key={p.src} className="mb-3 break-inside-avoid sm:mb-4">
+                <li
+                  key={p.src}
+                  style={{
+                    flexGrow: p.width / p.height,
+                    flexBasis: `calc(var(--row-h) * ${p.width / p.height})`,
+                    maxWidth: "100%",
+                  }}
+                >
                   <button
                     type="button"
                     onClick={() => setOpenIndex(i)}
@@ -118,8 +174,8 @@ export function Gallery({ photos }: { photos: Photo[] }) {
                       height={p.height}
                       loading="lazy"
                       quality={70}
-                      sizes="(min-width: 1240px) 290px, (min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw"
-                      className="h-auto max-h-[26rem] w-full rounded-[1rem] bg-[#f1ecfd] object-cover sm:rounded-[1.25rem]"
+                      sizes="(min-width: 1024px) 30vw, 45vw"
+                      className="h-auto w-full rounded-[1.25rem] bg-[#f1ecfd]"
                     />
                     <span
                       aria-hidden
@@ -133,7 +189,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
             </ul>
 
             {photos.length > PAGE ? (
-              <div className="mt-6 flex justify-center">
+              <div className="mt-6 hidden justify-center sm:flex">
                 {visible < photos.length ? (
                   <button
                     type="button"

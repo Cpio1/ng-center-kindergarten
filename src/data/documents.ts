@@ -1,7 +1,9 @@
+import { withBasePath } from "@/lib/paths";
+
 /**
  * Документы мини-центра.
  *
- * Как добавить документ:
+ * Как добавить документ (в массив list ниже):
  *  • PDF-файл положите в public/documents/ и укажите url: "/documents/имя-файла.pdf", type: "pdf";
  *  • ссылку на Google Drive, Cloud Mail.ru или другой сервис укажите целиком, type: "link".
  *
@@ -22,4 +24,10 @@ export type KindergartenDocument = {
   type: "pdf" | "link";
 };
 
-export const documents: KindergartenDocument[] = [];
+const list: KindergartenDocument[] = [];
+
+/** Локальные PDF ("/documents/...") получают basePath для GitHub Pages; внешние ссылки не меняются. */
+export const documents: KindergartenDocument[] = list.map((d) => ({
+  ...d,
+  url: withBasePath(d.url),
+}));

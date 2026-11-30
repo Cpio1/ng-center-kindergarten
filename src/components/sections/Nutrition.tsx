@@ -55,7 +55,7 @@ export function Nutrition() {
           color="#7cc9a0"
         />
         <Leaf
-          className="absolute bottom-16 left-[3%] hidden w-6 -rotate-45 lg:block"
+          className="absolute bottom-16 left-[1%] hidden w-6 -rotate-45 min-[1400px]:block"
           color="#a7dfc2"
         />
       </div>

@@ -53,3 +53,6 @@ export const sections = [
   "contacts",
 ] as const;
 export type SectionId = (typeof sections)[number];
+
+/** Пункты меню. «Басты бет» не дублируем: на главную ведёт логотип NG-CENTER. */
+export const navSections = sections.filter((id) => id !== "home");

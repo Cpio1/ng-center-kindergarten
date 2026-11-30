@@ -18,7 +18,7 @@ export default function Home() {
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero photo={siteMedia.hero} />
-        <AboutAndGroups video={siteMedia.video} />
+        <AboutAndGroups video={siteMedia.video} photo={siteMedia.about} />
         <Nutrition />
         <Gallery photos={siteMedia.gallery} />
         <Documents />

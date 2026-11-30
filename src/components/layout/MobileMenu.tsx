@@ -5,7 +5,7 @@ import type { MouseEvent, RefObject } from "react";
 import { Clock, Phone } from "lucide-react";
 import {
   kindergarten,
-  sections,
+  navSections,
   whatsappUrl,
   type SectionId,
 } from "@/data/kindergarten";
@@ -104,7 +104,7 @@ export function MobileMenu({
         />
         <nav aria-label={t.a11y.mainNav} className="relative">
           <ul className="grid gap-1 sm:grid-cols-2">
-            {sections.map((id) => (
+            {navSections.map((id) => (
               <li key={id}>
                 <a
                   href={`#${id}`}

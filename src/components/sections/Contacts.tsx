@@ -36,7 +36,7 @@ export function Contacts() {
     <section
       id="contacts"
       aria-labelledby="contacts-title"
-      className="section !pb-[calc(var(--section-gap)+2rem)]"
+      className="section !pb-[calc(var(--section-gap)+1rem)]"
       style={{
         background:
           "linear-gradient(180deg, #fff9ef 0%, #e3f5fd 22%, #d6effb 100%)",
@@ -44,7 +44,7 @@ export function Contacts() {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <Cloud className="animate-drift absolute top-10 right-[8%] w-20 sm:w-24" />
-        <Cloud className="animate-drift absolute bottom-24 left-[2%] hidden w-24 [animation-delay:-8s] lg:block" />
+        <Cloud className="animate-drift absolute bottom-6 left-[2%] hidden w-20 [animation-delay:-8s] lg:block" />
         <svg
           viewBox="0 0 1440 120"
           preserveAspectRatio="none"

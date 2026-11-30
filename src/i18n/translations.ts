@@ -53,6 +53,7 @@ const kk = {
       groups: { value: "2 топ", label: "Жас ерекшелігіне қарай" },
       hours: { value: "08:00–19:00", label: "Жұмыс уақыты" },
     },
+    photoAlt: "NG-CENTER шағын орталығы",
     groupsTitle: "Біздің топтар",
     groupNumber: (n: number) => `${n}-топ`,
     groups: {
@@ -86,6 +87,8 @@ const kk = {
     lead: "NG-CENTER өмірінен суреттер.",
     emptyTitle: "Суреттер жақында қосылады",
     emptyText: "Бұл бөлімде NG-CENTER шағын орталығының суреттері жарияланады.",
+    swipe: "Суреттерді сырғытып қараңыз",
+    count: (n: number) => `${n} сурет`,
     showMore: "Тағы көрсету",
     showLess: "Жасыру",
     open: (n: number) => `${n}-суретті үлкейтіп ашу`,
@@ -183,6 +186,7 @@ const ru: Dictionary = {
       groups: { value: "2 группы", label: "По возрасту" },
       hours: { value: "08:00–19:00", label: "Режим работы" },
     },
+    photoAlt: "Мини-центр NG-CENTER",
     groupsTitle: "Наши группы",
     groupNumber: (n: number) => `Группа №${n}`,
     groups: {
@@ -214,6 +218,8 @@ const ru: Dictionary = {
     emptyTitle: "Фотографии скоро появятся",
     emptyText:
       "В этом разделе будут опубликованы фотографии мини-центра NG-CENTER.",
+    swipe: "Листайте фотографии",
+    count: (n: number) => `${n} фото`,
     showMore: "Показать ещё",
     showLess: "Свернуть",
     open: (n: number) => `Открыть фото ${n} в полном размере`,

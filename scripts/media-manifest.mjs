@@ -2,7 +2,8 @@
 // Запускается автоматически перед `npm run dev` и `npm run build` (в том числе на Vercel).
 //
 //  • public/main-page.(png|jpg|jpeg|webp)   — главное фото первого экрана
-//  • public/main-page2.(mp4|webm|mov)       — видео (можно положить и .mp4, и .webm)
+//  • public/main-page2.(mp4|webm|mov)       — видео для раздела «Біз туралы» (можно и .mp4, и .webm)
+//  • public/main-page2.(png|jpg|jpeg|webp)  — фото для раздела «Біз туралы» (если видео нет)
 //  • public/main-page2-poster.(jpg|png|webp) — необязательная обложка видео
 //  • public/gallery/*                       — фотографии галереи
 //    Если папка gallery пуста, в галерею попадают фотографии из корня public
@@ -16,6 +17,7 @@ const IMAGE = /\.(jpe?g|png|webp)$/i;
 const HERO = /^main-page\.(jpe?g|png|webp)$/i;
 const POSTER = /^main-page2-poster\.(jpe?g|png|webp)$/i;
 const VIDEO = /^main-page2\.(mp4|webm|mov)$/i;
+const ABOUT = /^main-page2\.(jpe?g|png|webp)$/i;
 const SERVICE = /^(favicon|icon|apple-icon|logo|og|opengraph|twitter|placeholder|vercel|next|file|globe|window)([-_.].*)?\.[a-z]+$/i;
 
 /** Размеры PNG / WebP / JPEG без сторонних зависимостей (с учётом EXIF-поворота). */
@@ -107,7 +109,10 @@ const videoSources = rootFiles
   });
 const video = videoSources.length ? { sources: videoSources, poster: posterName ? toSrc("", posterName) : null } : null;
 
-const fromGallery = galleryFiles.filter((f) => IMAGE.test(f) && !HERO.test(f) && !POSTER.test(f));
+const aboutName = video ? null : rootFiles.find((f) => ABOUT.test(f));
+const about = aboutName ? await describe("", aboutName) : null;
+
+const fromGallery = galleryFiles.filter((f) => IMAGE.test(f) && !HERO.test(f) && !POSTER.test(f) && !ABOUT.test(f));
 const gallery = fromGallery.length
   ? await Promise.all(fromGallery.map((f) => describe("gallery", f)))
   : await Promise.all(
@@ -119,9 +124,9 @@ const gallery = fromGallery.length
 await mkdir(path.join(root, "src", "generated"), { recursive: true });
 await writeFile(
   path.join(root, "src", "generated", "media.json"),
-  JSON.stringify({ hero, video, gallery }, null, 2) + "\n",
+  JSON.stringify({ hero, video, about, gallery }, null, 2) + "\n",
 );
 
 console.log(
-  `[media] главное фото: ${hero?.src ?? "—"} · видео: ${video ? video.sources.map((s) => s.src).join(", ") : "—"} · галерея: ${gallery.length} фото`,
+  `[media] главное фото: ${hero?.src ?? "—"} · видео: ${video ? video.sources.map((s) => s.src).join(", ") : "—"} · фото «Біз туралы»: ${about?.src ?? "—"} · галерея: ${gallery.length} фото`,
 );

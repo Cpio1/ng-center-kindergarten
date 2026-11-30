@@ -26,7 +26,10 @@ const kk = dictionaries.kk;
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  // Только origin: Next сам добавляет basePath к картинкам метаданных (icon, opengraph-image),
+  // поэтому путь в metadataBase дал бы двойной префикс на GitHub Pages.
+  // Канонический адрес и og:url указаны полностью, вместе с путём сайта.
+  metadataBase: new URL(new URL(siteUrl).origin),
   title: kk.meta.title,
   description: kk.meta.description,
   applicationName: kindergarten.name,
@@ -40,10 +43,10 @@ export const metadata: Metadata = {
     "мини-центр Калкаман-2",
     "мини-центр Наурызбайский район",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: `${siteUrl}/` },
   openGraph: {
     type: "website",
-    url: "/",
+    url: `${siteUrl}/`,
     siteName: kindergarten.name,
     title: kk.meta.title,
     description: kk.meta.description,
